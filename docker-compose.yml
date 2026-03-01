@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "7860:7860"
+    env_file:
+      - .env
+    environment:
+      - GRADIO_SERVER_NAME=0.0.0.0
+    volumes:
+      - chroma_db:/app/chroma_db
+
+volumes:
+  chroma_db:
